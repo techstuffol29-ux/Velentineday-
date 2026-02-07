@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Valentine ❤️</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- RESET & BASICS --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden; /* Prevent scrolling */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* --- BACKGROUND ANIMATION (Floating Hearts) --- */
+        .bg-hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .heart-bg {
+            position: absolute;
+            bottom: -10px;
+            color: rgba(255, 107, 129, 0.4);
+            font-size: 20px;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1); opacity: 0.8; }
+            100% { transform: translateY(-110vh) scale(1.5); opacity: 0; }
+        }
+
+        /* --- GLASSMORPHISM CARD --- */
+        .container {
+            width: 90%;
+            max-width: 400px;
+            height: 85vh;
+            max-height: 700px;
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 24px;
+            box-shadow: 0 8px 32px 0 rgba(255, 105, 135, 0.2);
+            position: relative;
+            z-index: 10;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* --- SCREEN TRANSITIONS --- */
+        .screen {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            transition: opacity 0.8s ease, transform 0.8s ease;
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.95);
+        }
+
+        .screen.active {
+            opacity: 1;
+            pointer-events: all;
+            transform: scale(1);
+        }
+
+        .screen.hidden {
+            display: none; /* Fully remove from flow after transition */
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1, h2 {
+            font-family: 'Great Vibes', cursive;
+            color: #d6336c;
+            font-size: 3.2rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(214, 51, 108, 0.1);
+        }
+
+        p {
+            color: #555;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .highlight {
+            color: #d6336c;
+            font-weight: 700;
+        }
+
+        /* --- BUTTONS --- */
+        .btn {
+            background: linear-gradient(45deg, #ff9a9e 0%, #ff6b81 100%);
+            border: none;
+            padding: 14px 40px;
+            border-radius: 50px;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 107, 129, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .btn:hover {
+            box-shadow: 0 6px 20px rgba(255, 107, 129, 0.6);
+            transform: translateY(-2px);
+        }
+
+        /* --- ASSETS (GIFS) --- */
+        .gif-container {
+            width: 100%;
+            max-width: 250px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        
+        .gif-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* --- INTERACTIVE HEARTS (SCREEN 3) --- */
+        .hearts-grid {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+            width: 100%;
+        }
+
+        .heart-card {
+            width: 80px;
+            height: 80px;
+            background: #fff;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            cursor: pointer;
+            transition: transform 0.4s;
+            position: relative;
+        }
+
+        .heart-card.opened {
+            background: #ffe3e8;
+            transform: rotateY(180deg);
+        }
+
+        .heart-card .front {
+            position: absolute;
+            transition: opacity 0.2s;
+        }
+        
+        .heart-card .back {
+            position: absolute;
+            font-size: 0.8rem;
+            text-align: center;
+            padding: 5px;
+            color: #d6336c;
+            opacity: 0;
+            transform: scaleX(-1); /* Fix text mirror from rotateY */
+            font-weight: bold;
+            line-height: 1.2;
+        }
+
+        .heart-card.opened .front { opacity: 0; }
+        .heart-card.opened .back { opacity: 1; }
+
+        /* --- LOVE LETTER (SCREEN 4) --- */
+        .letter-container {
+            width: 100%;
+            background: #fff0f3;
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px dashed #ff9a9e;
+            margin-top: 20px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1s ease;
+            display: none;
+        }
+        
+        .letter-container.show {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .signature {
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.8rem;
+            margin-top: 10px;
+            color: #d6336c;
+            text-align: right;
+        }
+
+    </style>
+</head>
+<body>
+
+<!-- BACKGROUND AUDIO -->
+<audio id="bgMusic" loop preload="auto">
+    <source src="https://files.catbox.moe/kllq9o.m4a" type="audio/mpeg">
+    Your browser does not support the audio element.
+</audio>
+
+<!-- FLOATING HEARTS BACKGROUND -->
+<div class="bg-hearts" id="heartsContainer"></div>
+
+    <!-- MAIN CARD CONTAINER -->
+    <div class="container">
+        
+        <!-- SCREEN 1: INTRO -->
+        <div id="screen1" class="screen active">
+            <div class="gif-container">
+                <img src="https://media.giphy.com/media/26BRv0ThflsHCqDrG/giphy.gif" alt="Cute Bear Heart">
+            </div>
+            <h1> Hey My Love ❤️</h1>
+            <p>I have something special to tell you. Take a deep breath and come with me...</p>
+            <button class="btn" onclick="startJourney()">Continue 💕</button>
+        </div>
+
+        <!-- SCREEN 2: BONDING -->
+<div id="screen2" class="screen">
+    <div class="gif-container">
+        <img src="https://i.postimg.cc/bJPFBvcY/IMG-20260208-WA0018.jpg" alt="Our Photo">
+    </div>
+    <h2>Just Us...</h2>
+    <p>Every moment with you feels like a beautiful dream I never want to wake up from. You make everything better.</p>
+    <button class="btn" onclick="nextScreen(2, 3)">Next &rarr;</button>
+</div>
+
+        <!-- SCREEN 3: INTERACTIVE -->
+        <div id="screen3" class="screen">
+            <h2>Tap the Hearts</h2>
+            <p>Open these little surprises to see why you are so special to me.</p>
+            
+            <div class="hearts-grid">
+                <div class="heart-card" onclick="revealHeart(this, 1)">
+                    <span class="front">❤️</span>
+                    <span class="back">Your<br>Smile</span>
+                </div>
+                <div class="heart-card" onclick="revealHeart(this, 2)">
+                    <span class="front">💖</span>
+                    <span class="back">Your<br>Kindness</span>
+                </div>
+                <div class="heart-card" onclick="revealHeart(this, 3)">
+                    <span class="front">🥰</span>
+                    <span class="back">Your<br>Laugh</span>
+                </div>
+            </div>
+
+            <!-- Hidden until all hearts opened -->
+            <button id="finalBtn" class="btn" style="display:none; opacity:0; transition: opacity 1s;" onclick="nextScreen(3, 4)">Final Surprise ✨</button>
+        </div>
+
+        <!-- SCREEN 4: PROPOSAL / LETTER -->
+        <div id="screen4" class="screen">
+            <h2>One Last Thing...</h2>
+            <p>My heart has been waiting to say this.</p>
+            
+            <button id="openLetterBtn" class="btn" onclick="revealLetter()">Open My Heart 💌</button>
+            
+            <div id="loveLetter" class="letter-container">
+                <p>
+                    <span class="highlight">My Dearest Princess</span><br><br>
+                    You are the reason my world smiles. Words aren't enough to explain how much you mean to me.
+                    <br><br>
+                    <strong>Will you be my Valentine? ❤️</strong>
+                </p>
+                <div class="signature">Forever Yours</div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // --- CONFIGURATION & STATE ---
+        let heartsRevealed = 0;
+        const totalHearts = 3;
+        const audio = document.getElementById('bgMusic');
+
+        // --- BACKGROUND ANIMATION GENERATOR ---
+        function createHearts() {
+            const container = document.getElementById('heartsContainer');
+            const heartSymbols = ['❤️', '💖', '💕', '🌹', '✨'];
+            
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart-bg');
+                heart.innerText = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                
+                // Random Positioning
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 3 + 4) + 's'; // 4-7s
+                heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                
+                container.appendChild(heart);
+
+                // Cleanup after animation
+                setTimeout(() => {
+                    heart.remove();
+                }, 7000);
+            }, 400);
+        }
+
+        // --- AUDIO LOGIC (STRICT) ---
+        function startJourney() {
+            // 1. Play Music
+            audio.volume = 0.4; // Soft volume
+            audio.play().then(() => {
+                console.log("Music started successfully");
+            }).catch(error => {
+                console.log("Autoplay prevented. Interaction required.");
+            });
+
+            // 2. Transition
+            nextScreen(1, 2);
+        }
+
+        // --- NAVIGATION LOGIC ---
+        function nextScreen(currentId, nextId) {
+            const currentScreen = document.getElementById(`screen${currentId}`);
+            const nextScreen = document.getElementById(`screen${nextId}`);
+
+            // Fade out current
+            currentScreen.classList.remove('active');
+            
+            // Wait for transition to finish, then hide and show next
+            setTimeout(() => {
+                currentScreen.classList.add('hidden');
+                nextScreen.classList.remove('hidden');
+                
+                // Small delay to allow display:block to apply before adding opacity
+                setTimeout(() => {
+                    nextScreen.classList.add('active');
+                }, 50);
+            }, 800); // Matches CSS transition time
+        }
+
+        // --- SCREEN 3 INTERACTIVITY ---
+        function revealHeart(element, index) {
+            if (element.classList.contains('opened')) return; // Prevent double click
+
+            element.classList.add('opened');
+            heartsRevealed++;
+
+            // Check if all revealed
+            if (heartsRevealed === totalHearts) {
+                const btn = document.getElementById('finalBtn');
+                btn.style.display = 'block';
+                // Small timeout for fade effect
+                setTimeout(() => {
+                    btn.style.opacity = '1';
+                }, 100);
+            }
+        }
+
+        // --- SCREEN 4 REVEAL ---
+        function revealLetter() {
+            const btn = document.getElementById('openLetterBtn');
+            const letter = document.getElementById('loveLetter');
+            
+            // Hide button smooth
+            btn.style.opacity = '0';
+            btn.style.pointerEvents = 'none';
+
+            setTimeout(() => {
+                btn.style.display = 'none';
+                letter.classList.add('show');
+            }, 500);
+        }
+
+        // --- INITIALIZATION ---
+        window.onload = function() {
+            createHearts();
+        };
+
+    </script>
+</body>
+</html>
